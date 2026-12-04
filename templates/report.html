@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Report incident{% endblock %}{% block page_heading %}Public incident reporting{% endblock %}
+{% block content %}<div class="welcome-row"><div><div class="eyebrow">COMMUNITY REPORTING</div><h1>Report an emergency</h1><p class="muted">Provide clear details so response coordinators can assess the situation.</p></div><span class="badge warning">Demo reporting form</span></div>
+<div class="panel form-panel"><form method="post" class="form-grid">
+<label>Reporter name *<input name="reporter" required placeholder="Your name"></label><label>Contact number<input name="phone" placeholder="Phone number"></label>
+<label>Disaster type *<select name="disaster_type" required><option value="">Select type</option>{% for x in ['Flood','Cyclone','Earthquake','Fire','Landslide','Other'] %}<option>{{ x }}</option>{% endfor %}</select></label>
+<label>Severity *<select name="severity"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></label>
+<label>Registered disaster area<select name="area_id"><option value="">Not listed / other area</option>{% for a in areas %}<option value="{{ a.id }}">{{ a.name }} — {{ a.district }}</option>{% endfor %}</select></label>
+<label>Specific location *<input name="location" required placeholder="Street, village or landmark"></label>
+<label>People affected *<input type="number" name="people_affected" min="1" value="1" required></label><label>People trapped / needing immediate rescue<input type="number" name="people_trapped" min="0" value="0"></label>
+<label class="full">Incident description *<textarea name="description" rows="4" required placeholder="Describe what happened, hazards, access routes and immediate needs..."></textarea></label>
+<div class="full form-actions"><span class="muted">* Required fields. Your report will be added to the incident queue.</span><button class="btn btn-primary">Submit emergency report →</button></div>
+</form></div>{% endblock %}

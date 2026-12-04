@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ResQ{% endblock %} | Disaster Response Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">R</span><span>ResQ<small>DISASTER RESPONSE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a href="{{ url_for('home') }}">▦ <span>Dashboard</span></a>
+      <a href="{{ url_for('report_incident') }}">＋ <span>Report incident</span></a>
+      {% if current_user %}
+      <a href="{{ url_for('incidents') }}">⚑ <span>Incidents</span></a>
+      <a href="{{ url_for('areas') }}">⌖ <span>Disaster areas</span></a>
+      <a href="{{ url_for('teams') }}">♙ <span>Rescue teams</span></a>
+      <a href="{{ url_for('shelters') }}">⌂ <span>Shelters</span></a>
+      <a href="{{ url_for('resources') }}">▤ <span>Resources</span></a>
+      <a href="{{ url_for('allocate') }}">⇄ <span>Allocation center</span></a>
+      <a href="{{ url_for('history') }}">◷ <span>Operation history</span></a>
+      <a href="{{ url_for('reports') }}">▥ <span>Reports</span></a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="status-dot"></div><span>Demo environment</span>
+      {% if current_user %}<a class="logout-link" href="{{ url_for('logout') }}">Sign out</a>{% else %}<a class="logout-link" href="{{ url_for('login') }}">Admin sign in</a>{% endif %}
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">EMERGENCY OPERATIONS</span><strong>{% block page_heading %}Response overview{% endblock %}</strong></div><div class="top-actions"><span class="live-pill"><i></i> SYSTEM ONLINE</span>{% if current_user %}<span class="user-chip">{{ current_user[0]|upper }}</span>{% endif %}</div></header>
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}<button type="button" class="flash-close" aria-label="Dismiss">×</button></div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer>ResQ · Academic demonstration platform · Use verified information during real emergencies.</footer>
+    </section>
+  </main>
+</div>
+</body></html>
